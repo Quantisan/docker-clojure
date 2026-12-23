@@ -117,13 +117,13 @@
 
 (def build-tools
   {"lein"       "2.13.1"
-   "tools-deps" "1.12.8.1686"})
+   "tools-deps" "1.12.8.1691"})
 
 (def default-build-tool "tools-deps")
 
 (def installer-hashes
-  {"tools-deps" {"1.12.7.1681" "4b0d4df753c477683c6237906e65cdaad1d30ab6283b3afe8abfbaca48e90120"
-                 "1.12.8.1686" "c688df4b6a1308e9361d04592ccca57b4c206c1bf9cb77e65fc814954ecdf86e"}})
+  {"tools-deps" {"1.12.8.1686" "c688df4b6a1308e9361d04592ccca57b4c206c1bf9cb77e65fc814954ecdf86e"
+                 "1.12.8.1691" "82d43e2162691abf6625625a3997d79ac97921ecc8ef643e81839619b4e327bf"}})
 
 (def exclusions ; don't build these for whatever reason(s)
   #{;; Leiningen 2.13.0+ requires Java 11+
