@@ -21,7 +21,7 @@ jobs:
       # This checks out the tip of master, which includes the Dockerfiles the
       # CI run that triggered us committed (if any).
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
       - name: Set up babashka
         uses: ./.github/actions/setup-bb
       # The manifest points official-images at one commit, so that commit's
@@ -56,13 +56,13 @@ jobs:
       changed: ${{ steps.compare.outputs.changed }}
     steps:
       - name: Checkout docker-library/official-images repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: docker-library/official-images
           path: official-images
       # Full history, to diff the build dirs against the published commit
       - name: Checkout code
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           path: docker-clojure
           fetch-depth: 0
@@ -100,7 +100,7 @@ jobs:
         with:
           name: manifest
       - name: Checkout docker-library/official-images repo
-        uses: actions/checkout@v6
+        uses: actions/checkout@v7
         with:
           repository: docker-library/official-images
           path: official-images
