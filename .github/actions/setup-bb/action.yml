@@ -1,0 +1,27 @@
+name: Set up babashka
+description: >-
+  Install babashka and cache its pods and the project's dependencies, so a run
+  doesn't have to fetch them again (and fail when the place they come from is
+  down). Needs the repo checked out first.
+
+runs:
+  using: composite
+  steps:
+  - name: Install babashka
+    uses: DeLaGuardo/setup-clojure@13.6.0
+    with:
+      bb: 1.12.217
+  # Pods are native binaries, so the key includes the architecture. Once a
+  # pod's manifest is in ~/.babashka/pods, bb uses it instead of downloading it
+  # from the pod registry.
+  - name: Cache pods and dependencies
+    uses: actions/cache@v5
+    with:
+      path: |
+        ~/.babashka/pods
+        ~/.m2/repository
+        ~/.gitlibs
+        ~/.deps.clj
+      key: bb-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('bb.edn', 'deps.edn') }}
+      restore-keys: |
+        bb-${{ runner.os }}-${{ runner.arch }}-
